@@ -10,6 +10,7 @@ import time
 import subprocess
 import platform
 import psutil
+import socket
 from datetime import datetime
 
 # 颜色定义
@@ -225,10 +226,10 @@ def hardware_info():
         if 'lo' not in interface:  # 跳过回环接口
             print(f"   - {interface}")
             for addr in addrs:
-                if addr.family == psutil.AF_INET:
+                if addr.family == socket.AF_INET:
                     print(f"     IP地址: {addr.address}")
                     print(f"     子网掩码: {addr.netmask}")
-                elif addr.family == psutil.AF_PACKET:
+                elif addr.family == socket.AF_PACKET:
                     print(f"     MAC地址: {addr.address}")
     
     print_color("\n硬件信息显示完成！", Colors.GREEN, bold=True)
